@@ -17,7 +17,7 @@ class SearchRoute extends Component {
   state = {
     searchedMoviesList: [],
     fetchingDone: false,
-    searchedText: '',
+    searchText: '',
     apiStatus: apiConstants.initial,
   }
 
@@ -28,16 +28,16 @@ class SearchRoute extends Component {
     title: movie.title,
   })
 
-  searchMovies = async searchedText => {
+  searchMovies = async searchText => {
     this.setState({apiStatus: apiConstants.inProgress})
     const jwtToken = Cookies.get('jwt_token')
-    const searchApiUrl = `https://apis.ccbp.in/movies-app/movies-search?search=${searchedText}`
+    const apiUrl = `https://apis.ccbp.in/movies-app/movies-search?search=${searchText}`
     const options = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
       },
     }
-    const response = await fetch(searchApiUrl, options)
+    const response = await fetch(apiUrl, options)
 
     // console.log(data)
     if (response.ok) {
@@ -49,7 +49,7 @@ class SearchRoute extends Component {
       this.setState({
         searchedMoviesList: formattedMoviesList,
         fetchingDone: true,
-        searchedText,
+        searchText,
         apiStatus: apiConstants.success,
       })
     } else {
@@ -64,8 +64,7 @@ class SearchRoute extends Component {
   }
 
   getSearchResultsView = () => {
-    const {apiStatus, searchedMoviesList, fetchingDone, searchedText} =
-      this.state
+    const {apiStatus, searchedMoviesList, fetchingDone, searchText} = this.state
     switch (apiStatus) {
       case apiConstants.success:
         // && fetchingDone
@@ -77,7 +76,7 @@ class SearchRoute extends Component {
               src="https://res.cloudinary.com/dlygjzdo7/image/upload/v1673620681/Netflix%20Clone%20App/Search%20Route/no-results-found-image_d6bkpt.png"
             />
             <p className="searched-text-display-sentence">
-              Your search for {searchedText} did not find any matches.
+              Your search for {searchText} did not find any matches.
             </p>
           </div>
         ) : (
@@ -86,7 +85,7 @@ class SearchRoute extends Component {
               <li className="searched-movie-image-container" key={eachMovie.id}>
                 <Link to={`movies/${eachMovie.id}`}>
                   <img
-                    testid="movieItem"
+                    data-testid="movieItem"
                     className="searched-movie-image"
                     src={eachMovie.posterPath}
                     alt={eachMovie.title}
@@ -100,7 +99,7 @@ class SearchRoute extends Component {
         return (
           // testid='loader'
           <div
-            testid="loader"
+            data-testid="loader"
             className="searched-movies-page-loading-or-failure-container"
           >
             <Loader type="TailSpin" color="#D81F26" height={50} width={50} />

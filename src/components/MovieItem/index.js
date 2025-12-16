@@ -7,8 +7,8 @@ const MovieItem = props => {
   return (
     <Link to={`/movies/${id}`}>
       <img
-        testid='movieItem'
-        className='movie-image'
+        data-testid="movieItem"
+        className="movie-image"
         src={posterPath}
         alt={name}
       />

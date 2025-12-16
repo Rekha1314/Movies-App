@@ -69,13 +69,13 @@ class Popular extends Component {
     switch (apiStatus) {
       case apiConstants.success:
         return (
-          <ul className="popular-movies-container">
+          <ul className='popular-movies-container'>
             {popularMoviesList.map(eachMovie => (
-              <li className="each-movie-list-item" key={eachMovie.id}>
+              <li className='each-movie-list-item' key={eachMovie.id}>
                 <Link to={`/movies/${eachMovie.id}`}>
                   <img
-                    testid="movieItem"
-                    className="each-movie-image"
+                    data-testid='movieItem'
+                    className='each-movie-image'
                     src={eachMovie.posterPath}
                     alt={eachMovie.title}
                   />
@@ -88,27 +88,27 @@ class Popular extends Component {
         return (
           // testid='loader'
           <div
-            testid="loader"
-            className="popular-movies-page-loading-or-failure-container"
+            data-testid='loader'
+            className='popular-movies-page-loading-or-failure-container'
           >
-            <Loader type="TailSpin" color="#D81F26" height={50} width={50} />
+            <Loader type='TailSpin' color='#D81F26' height={50} width={50} />
           </div>
         )
       case apiConstants.failure:
         return (
-          <div className="popular-movies-page-loading-or-failure-container">
+          <div className='popular-movies-page-loading-or-failure-container'>
             <img
-              alt="failure view"
-              src="https://res.cloudinary.com/dlygjzdo7/image/upload/v1673638803/Netflix%20Clone%20App/Failure%20Views/something-went-wrong-image_xs8afo.png"
-              className="popular-page-failure-image"
+              alt='failure view'
+              src='https://res.cloudinary.com/dlygjzdo7/image/upload/v1673638803/Netflix%20Clone%20App/Failure%20Views/something-went-wrong-image_xs8afo.png'
+              className='popular-page-failure-image'
             />
-            <p className="popular-page-failure-description">
+            <p className='popular-page-failure-description'>
               Something went wrong. Please try again
             </p>
             <button
               onClick={this.refetchPopularData}
-              type="button"
-              className="popular-page-try-again-button"
+              type='button'
+              className='popular-page-try-again-button'
             >
               Try Again
             </button>
@@ -122,10 +122,10 @@ class Popular extends Component {
   render() {
     // console.log(searchedMoviesList)
     return (
-      <div className="popular-movies-page-main-container">
+      <div className='popular-movies-page-main-container'>
         <Header />
         {this.getPopularResultantView()}
-        <Footer className="footer" />
+        <Footer className='footer' />
       </div>
     )
   }
